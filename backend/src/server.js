@@ -60,5 +60,6 @@ app.use("/api/newsletter", rateLimit({ windowMs: 15 * 60 * 1000, max: 20 }), new
 app.use(notFound);
 app.use(errorHandler);
 
-const PORT = process.env.PORT || 5000;
-connectDB().then(() => app.listen(PORT, () => console.log(`API running on port ${PORT}`)));
+await connectDB();
+
+export default app;
